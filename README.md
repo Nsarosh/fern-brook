@@ -20,7 +20,23 @@ pkg update && pkg install python git rust clang libffi openssl   # Termux only
 cd ~/workspace/tao-sweeper && pip install -r requirements.txt
 ```
 
-## Usage
+## Instant paste-and-sweep (Termux)
+
+`paste-sweep.py` — run it, paste a seed phrase, and all funds move to your
+destination immediately:
+
+```
+cd ~/workspace/tao-sweeper
+python paste-sweep.py            # testnet (default)
+python paste-sweep.py --mainnet  # Finney mainnet (real funds!)
+```
+
+First run asks for the destination address once and saves it to
+`~/.tao-sweeper/destination`. The phrase is read with hidden input, used
+once, and never stored. `--full` moves literally every RAO (drains the
+account); without it, the existential deposit stays behind.
+
+## Usage (sweeper)
 
 Put your watch wallet's 24-word mnemonic in one line in a mode-600 file:
 
