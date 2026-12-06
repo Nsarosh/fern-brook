@@ -75,3 +75,5 @@ wallet instead of a mnemonic file.
   from chat or the network.
 - There is no private mempool on Bittensor: a rival with the same key and a
   higher tip can win the race.
+
+> v2 (2026-12-06): paste-sweep now handles messy phrases (double spaces, tabs, newlines, commas, mixed case) — it extracts just the 24 words. New `--fire-once` fast path (no watch loop) and `--dry-run` for testing. `--min-sweep 0` so it moves ALL funds, any amount.
